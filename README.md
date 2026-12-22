@@ -6,6 +6,7 @@
 | Colors and fonts | top of `css/styles.css` (the `:root` block) |
 | A picture | replace the file in `images/` (keep the same filename) |
 | English text | `index.html`, in the `<!-- EDIT -->` sections |
+| A product on the **Products** section | `index.html`, the `product-card` blocks (copy one to add another) |
 | **Spanish text** | `js/translations.js` (each line matches a `data-i18n` name in `index.html`) |
 
 ## Putting your changes online

@@ -83,6 +83,27 @@ const ES = {
   "brands.logo": "Su logo",
   "brands.note": "Demostración: los logos de las marcas se agregarán una vez que cada marca los apruebe.",
 
+  // ----- Products (placeholder section) -----
+  "prod.eyebrow": "Productos",
+  "prod.title": "Nuestra línea de productos.",
+  "prod.photo": "Foto del producto",
+  "prod.name": "Nombre del producto",
+  "prod.brand": "Marca",
+  "prod.price": "$00.00",
+  "prod.soon": "Próximamente",
+  "prod.note": "Demostración: los productos, fotos y precios reales se agregarán cuando cada marca los apruebe.",
+
+  // ----- Shop (placeholder section) -----
+  "shop.eyebrow": "Tienda",
+  "shop.title": "Ordene a su manera.",
+  "shop.buy.h": "Compre en línea",
+  "shop.buy.p": "Agregue productos a su carrito y pague de forma segura en Amazon. Próximamente.",
+  "shop.buy.cta": "Carrito próximamente",
+  "shop.biz.h": "Pedidos para empresas y distribuidores",
+  "shop.biz.p": "¿Compra para una empresa de piscinas, una tienda o un distribuidor? Pídanos precios al por mayor.",
+  "shop.biz.cta": "Solicitar cotización",
+  "shop.note": "Demostración: el carrito se conectará a nuestra cuenta de vendedor de Amazon cuando esté lista.",
+
   // ----- About -----
   "about.eyebrow": "Nosotros",
   "about.title": "Un equipo local, plenamente asegurado, en el campo cada semana.",

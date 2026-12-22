@@ -25,6 +25,8 @@ const SITE = {
     { label: "Markets",       es: "Mercados",    href: "#markets" },
     { label: "Territory",     es: "Territorio",  href: "#territory" },
     { label: "Brands",        es: "Marcas",      href: "#brands" },
+    { label: "Products",      es: "Productos",   href: "#products" },
+    { label: "Shop",          es: "Tienda",      href: "#shop" },
     { label: "About",         es: "Nosotros",    href: "#about" }
   ],
   navButton: { label: "Contact", es: "Contacto", href: "#contact" },  // The orange button in the menu
