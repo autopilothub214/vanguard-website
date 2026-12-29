@@ -7,3 +7,11 @@ docs/
 CLAUDE.md
 DEV_LOG.md
 ERROR_LOG.md
+
+# UX/UI planning files: kept on this Mac only, never published
+requirements.md
+ux-brief.md
+design-brief.md
+ui-progress.md
+design-system/
+DESIGN.md
