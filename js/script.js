@@ -1,168 +1,195 @@
 // =====================================================
 // SHARED SCRIPT
-// Builds the menu, fills in business info, switches English/Spanish,
-// and runs the mobile menu. You normally don't need to edit this.
+// Fills in business info, switches English/Spanish, builds the
+// WhatsApp links, the contact box, the footer and the Amazon products.
+// You normally don't need to edit this. Edit these files instead:
+//   js/site-config.js   phone, address, hours, menu, messages
+//   js/products.js      products sold on Amazon
+//   js/translations.js  Spanish text
 // =====================================================
 
-// ---------- Language ----------
-const LANG_KEY = 'vanguard-lang';
+const $all = function (selector) { return document.querySelectorAll(selector); };
 
-// Which language to show first: the visitor's saved choice, otherwise
-// their browser language (Spanish browsers get Spanish, everyone else English)
-function startLanguage() {
-  try {
-    const saved = localStorage.getItem(LANG_KEY);
-    if (saved === 'en' || saved === 'es') return saved;
-  } catch (e) { /* storage blocked: that's fine */ }
-  return (navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en';
+// Remember the English written in the page, so we can switch back to it
+const english = new Map();
+$all('[data-i18n], [data-i18n-alt], [data-i18n-content]').forEach(function (el) {
+  english.set(el, { text: el.textContent, alt: el.getAttribute('alt'), content: el.getAttribute('content') });
+});
+function translate(key, englishText) {
+  return lang === 'es' && ES[key] ? ES[key] : englishText;
 }
-let lang = startLanguage();
 
-// Remember the English text that is written in index.html, so we can switch back to it
-const originals = new Map();
-document.querySelectorAll('[data-i18n], [data-i18n-alt], [data-i18n-placeholder], [data-i18n-aria]').forEach(function (el) {
-  originals.set(el, {
-    text: el.textContent,
-    alt: el.getAttribute('alt'),
-    placeholder: el.getAttribute('placeholder'),
-    aria: el.getAttribute('aria-label')
-  });
+// ---------- Links ----------
+const phoneHref = 'tel:' + SITE.phoneLink;
+const mapHref = 'https://www.google.com/maps/search/?api=1&query=' +
+  encodeURIComponent(SITE.name + ', ' + SITE.street + ', ' + SITE.city);
+const hasWhatsApp = /^\d{8,15}$/.test(SITE.whatsapp);
+
+function messageText(name) {
+  return (SITE.messages[name] || SITE.messages.general)[lang];
+}
+
+// ---------- Products: only the ones switched on, with a real link ----------
+const onlineProducts = PRODUCTS.filter(function (p) {
+  return p.show === true && /^https:\/\//.test(p.amazon);
 });
 
-// The page title and description (shown in the browser tab and in Google)
-const metaDesc = document.getElementById('meta-desc');
-const originalTitle = document.title;
-const originalDesc = metaDesc ? metaDesc.getAttribute('content') : '';
+// ---------- Contact box, footer and phone bar (same on every page) ----------
+function drawShared() {
+  const w = SHARED[lang];
+  const hours = (lang === 'es' && SITE.hoursEs) || SITE.hours;
+  const waNote = hasWhatsApp ? '' : '<p class="note note-on-navy">' + esc(w.waNote) + '</p>';
 
-// Pick the right language for one piece of text
-function pick(key, english) {
-  return lang === 'es' && ES[key] ? ES[key] : english;
+  $all('[data-contact-box]').forEach(function (box) {
+    box.innerHTML =
+      '<div class="contact-box on-navy"><div>' +
+        '<h2 class="h-xl">' + esc(w.contactTitle) + '</h2>' +
+        '<p class="contact-text">' + esc(w.contactText) + '</p>' +
+        '<div class="actions">' +
+          '<a class="btn btn-orange" data-wa="' + esc(box.dataset.contactBox || 'general') + '"><i class="icon icon-chat"></i>WhatsApp</a>' +
+          '<a class="btn btn-white" href="' + phoneHref + '"><i class="icon icon-phone"></i>' + esc(SITE.phone) + '</a>' +
+        '</div>' + waNote +
+      '</div><div class="contact-info">' +
+        '<div><h3 class="h-s">' + esc(w.hours) + '</h3><p>' + esc(hours) + '</p></div>' +
+        '<div><h3 class="h-s">' + esc(w.counter) + '</h3><p>' + esc(SITE.street) + '<br>' + esc(SITE.city) + '</p>' +
+        '<a class="text-link" href="' + esc(mapHref) + '" target="_blank" rel="noopener">' + esc(w.directions) + '</a></div>' +
+      '</div></div>';
+  });
+
+  document.getElementById('site-footer').innerHTML =
+    '<footer class="wrap site-footer"><div class="footer-row"><strong>' + esc(SITE.name) + '</strong>' +
+      '<a class="text-link" href="' + phoneHref + '">' + esc(SITE.phone) + '</a>' +
+      '<span>' + esc(SITE.street + ', ' + SITE.city) + '</span><span>' + esc(hours) + '</span></div></footer>' +
+    '<div class="phone-bar"><a class="btn btn-orange" data-wa="' + esc(document.body.dataset.message || 'general') + '"><i class="icon icon-chat"></i>WhatsApp</a>' +
+      '<a class="btn btn-navy" href="' + phoneHref + '"><i class="icon icon-phone"></i>' + esc(w.call) + '</a></div>';
 }
 
+// ---------- Buy online (hidden until a product is switched on) ----------
+function drawProducts() {
+  const w = SHARED[lang];
+  const on = onlineProducts.length > 0;
+  $all('[data-when-online]').forEach(function (el) { el.hidden = !on; });
+  $all('[data-when-offline]').forEach(function (el) { el.hidden = on; });
 
-// ---------- Draw (and redraw) the whole page in the chosen language ----------
-const nav = document.getElementById('main-nav');
-const toggle = document.getElementById('menu-toggle');
-const langBtn = document.getElementById('lang-toggle');
+  const list = document.getElementById('product-list');
+  if (!list || !on) return;
+  document.getElementById('online-text').textContent = onlineProducts.length === 1 ? w.onlineOne : w.onlineMany;
+  list.classList.toggle('one', onlineProducts.length === 1);
+  list.innerHTML = onlineProducts.map(function (p) {
+    const name = (lang === 'es' && p.nameEs) || p.name;
+    const text = (lang === 'es' && p.textEs) || p.text;
+    return '<article class="product"><img src="' + esc(p.photo) + '" alt="' + esc(name) + '">' +
+      '<div class="product-text"><h3 class="h-s">' + esc(name) + '</h3><p>' + esc(text) + '</p>' +
+      '<a class="btn btn-navy" href="' + esc(p.amazon) + '" target="_blank" rel="noopener" aria-label="' + esc(w.buyAmazon + ': ' + name) + '">' +
+      esc(w.buyAmazon) + '<i class="icon icon-arrow"></i></a></div></article>';
+  }).join('');
+}
 
+// ---------- Put everything on the page in the chosen language ----------
 function render() {
-  const ui = UI[lang];
+  const w = SHARED[lang];
   document.documentElement.lang = lang;
+  drawShared();
+  drawProducts();
 
-  // Page title + description
-  document.title = pick('meta.title', originalTitle);
-  if (metaDesc) metaDesc.setAttribute('content', pick('meta.description', originalDesc));
-
-  // Every translated piece of text
-  originals.forEach(function (orig, el) {
-    if (el.dataset.i18n) el.textContent = pick(el.dataset.i18n, orig.text);
-    if (el.dataset.i18nAlt) el.setAttribute('alt', pick(el.dataset.i18nAlt, orig.alt));
-    if (el.dataset.i18nPlaceholder) el.setAttribute('placeholder', pick(el.dataset.i18nPlaceholder, orig.placeholder));
-    if (el.dataset.i18nAria) el.setAttribute('aria-label', pick(el.dataset.i18nAria, orig.aria));
+  english.forEach(function (en, el) {
+    if (el.dataset.i18n) el.textContent = translate(el.dataset.i18n, en.text);
+    if (el.dataset.i18nAlt) el.setAttribute('alt', translate(el.dataset.i18nAlt, en.alt));
+    if (el.dataset.i18nContent) el.setAttribute('content', translate(el.dataset.i18nContent, en.content));
   });
 
-  // Business info from site-config.js (address, hours, name)
-  document.querySelectorAll('[data-site]').forEach(function (el) {
+  // Business info from site-config.js, for example data-site="hours"
+  $all('[data-site]').forEach(function (el) {
     const field = el.dataset.site;
-    const value = (lang === 'es' && SITE[field + 'Es']) || SITE[field];
-    if (value) el.textContent = value;
+    el.textContent = (lang === 'es' && SITE[field + 'Es']) || SITE[field] || '';
   });
+  $all('[data-phone]').forEach(function (el) { el.href = phoneHref; });
+  $all('[data-map]').forEach(function (el) { el.href = mapHref; el.target = '_blank'; el.rel = 'noopener'; });
+  $all('[data-wa-note]').forEach(function (el) { el.hidden = hasWhatsApp; el.textContent = w.waNote; });
 
-  // Tap-to-call links
-  document.querySelectorAll('[data-site-phone-link]').forEach(function (el) {
-    el.href = 'tel:' + SITE.phoneLink;
-    // Buttons marked data-phone-prefix read "Call (305) ..." / "Llamar (305) ..."
-    el.textContent = el.hasAttribute('data-phone-prefix') ? ui.call + ' ' + SITE.phone : SITE.phone;
+  // WhatsApp buttons. data-wa="pilot" uses the "pilot" message in site-config.js
+  $all('[data-wa]').forEach(function (el) {
+    const text = messageText(el.dataset.wa);
+    const bubble = el.querySelector('[data-wa-text]');
+    if (bubble) bubble.textContent = text;
+    if (hasWhatsApp) {
+      el.href = 'https://wa.me/' + SITE.whatsapp + '?text=' + encodeURIComponent(text);
+      el.target = '_blank';
+      el.rel = 'noopener';
+    } else {
+      el.href = 'contact.html';
+    }
   });
-
-  // Sticky call bar on phones
-  document.querySelectorAll('[data-site-call-bar]').forEach(function (el) {
-    el.href = 'tel:' + SITE.phoneLink;
-    el.textContent = ui.call + ' ' + SITE.phone;
-  });
-
-  // Menu links
-  nav.querySelectorAll('a').forEach(function (a) { a.remove(); });
-  SITE.nav.forEach(function (item) {
-    const a = document.createElement('a');
-    a.href = item.href;
-    a.textContent = (lang === 'es' && item.es) || item.label;
-    nav.appendChild(a);
-  });
-  const navBtn = document.createElement('a');
-  navBtn.href = SITE.navButton.href;
-  navBtn.textContent = (lang === 'es' && SITE.navButton.es) || SITE.navButton.label;
-  navBtn.className = 'btn btn-orange nav-btn';
-  nav.appendChild(navBtn);
-
-  // Language button shows the language you can switch TO
-  langBtn.textContent = ui.langBtn;
-  langBtn.setAttribute('aria-label', ui.switchTo);
-  langBtn.setAttribute('lang', lang === 'es' ? 'en' : 'es');
-
-  // Hamburger label
-  toggle.setAttribute('aria-label', nav.classList.contains('open') ? ui.menuClose : ui.menuOpen);
-
-  // Contact form note, if it is showing
-  const msg = document.getElementById('form-msg');
-  if (msg.dataset.shown) msg.textContent = ui.formMsg;
 }
-
-// Email: shown only when an address is set in site-config.js
-if (SITE.email) {
-  const wrap = document.querySelector('[data-site-email-wrap]');
-  const link = document.querySelector('[data-site-email-link]');
-  if (wrap && link) {
-    link.href = 'mailto:' + SITE.email;
-    link.textContent = SITE.email;
-    wrap.hidden = false;
-  }
-}
-
-// Draft ribbon
-if (SITE.mockup) {
-  document.getElementById('mockup-ribbon').hidden = false;
-}
-
-// Footer year
-document.getElementById('year').textContent = new Date().getFullYear();
-
 render();
 
-
-// ---------- Language button ----------
-langBtn.addEventListener('click', function () {
-  lang = lang === 'es' ? 'en' : 'es';
-  try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* ok */ }
-  render();
+// ---------- Draft note: shown while there is no WhatsApp number ----------
+let noteOpener = null;
+function closeNote() {
+  const old = document.getElementById('draft-note');
+  if (old) old.remove();
+  if (noteOpener && document.contains(noteOpener)) noteOpener.focus();
+  noteOpener = null;
+}
+document.addEventListener('click', function (e) {
+  const button = e.target.closest('[data-wa]');
+  if (!button || hasWhatsApp) return;
+  e.preventDefault();
+  closeNote();
+  noteOpener = button;
+  const w = SHARED[lang];
+  const note = document.createElement('div');
+  note.id = 'draft-note';
+  note.className = 'draft-note on-navy';
+  note.setAttribute('role', 'dialog');
+  note.setAttribute('aria-label', 'WhatsApp');
+  note.innerHTML = '<p>' + esc(w.draftWa) + '</p><p class="draft-message">' + esc(messageText(button.dataset.wa)) + '</p>' +
+    '<div class="actions"><a class="btn btn-white" href="' + phoneHref + '"><i class="icon icon-phone"></i>' + esc(w.call) + '</a>' +
+    '<button class="btn btn-orange" type="button">' + esc(w.close) + '</button></div>';
+  document.body.appendChild(note);
+  const close = note.querySelector('button');
+  close.addEventListener('click', closeNote);
+  close.focus();
 });
 
-
-// ---------- Mobile menu (hamburger) ----------
+// ---------- Phone menu ----------
 function setMenu(open) {
-  nav.classList.toggle('open', open);
-  toggle.setAttribute('aria-expanded', String(open));
-  toggle.setAttribute('aria-label', open ? UI[lang].menuClose : UI[lang].menuOpen);
+  const button = document.getElementById('menu-btn');
+  document.getElementById('main-nav').classList.toggle('open', open);
+  button.setAttribute('aria-expanded', String(open));
+  button.textContent = open ? SHARED[lang].menuClose : SHARED[lang].menuOpen;
 }
 
-toggle.addEventListener('click', function () {
-  setMenu(!nav.classList.contains('open'));
-});
-
-// Close the menu after tapping a link, or pressing Escape
-nav.addEventListener('click', function (e) {
-  if (e.target.tagName === 'A') setMenu(false);
+document.getElementById('site-header').addEventListener('click', function (e) {
+  if (e.target.closest('#menu-btn')) {
+    setMenu(document.getElementById('menu-btn').getAttribute('aria-expanded') !== 'true');
+  }
+  if (e.target.closest('#lang-btn')) {
+    closeNote();
+    lang = lang === 'es' ? 'en' : 'es';
+    try { localStorage.setItem(LANG_KEY, lang); } catch (err) { /* ok */ }
+    drawHeader();
+    render();
+    document.getElementById('lang-btn').focus();
+  }
 });
 document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape') setMenu(false);
+  if (e.key !== 'Escape') return;
+  if (document.getElementById('draft-note')) { closeNote(); return; }
+  if (document.getElementById('menu-btn').getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    document.getElementById('menu-btn').focus();
+  }
 });
 
-
-// ---------- Contact form (MOCKUP ONLY) ----------
-// Not connected yet. At launch this will send to the client's email.
-document.getElementById('contact-form').addEventListener('submit', function (e) {
-  e.preventDefault();
-  const msg = document.getElementById('form-msg');
-  msg.dataset.shown = '1';
-  msg.textContent = UI[lang].formMsg;
-});
+// ---------- Business details for Google (from site-config.js) ----------
+if (document.body.dataset.file === 'index.html') {
+  const place = SITE.city.match(/^(.*), (\w\w) (\d{5})$/) || [];
+  const data = document.createElement('script');
+  data.type = 'application/ld+json';
+  data.textContent = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'LocalBusiness', name: SITE.name, telephone: SITE.phoneLink,
+    address: { '@type': 'PostalAddress', streetAddress: SITE.street, addressLocality: place[1], addressRegion: place[2], postalCode: place[3], addressCountry: 'US' }
+  });
+  document.head.appendChild(data);
+}

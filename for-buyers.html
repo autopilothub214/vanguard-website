@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="buyers.title">For Buyers | Vanguard Logistics Solutions</title>
+  <meta name="description" data-i18n-content="buyers.desc" content="Pool, spa and outdoor living products in Clearwater, Florida. Ask on WhatsApp, call, or buy in person at our counter.">
+
+  <!-- DRAFT: asks Google not to list this page. Delete the next line on launch day. -->
+  <meta name="robots" content="noindex">
+
+  <!-- Link preview (shows when the page is shared) -->
+  <meta property="og:title" content="For Buyers | Vanguard Logistics Solutions">
+  <meta property="og:description" content="Pool, spa and outdoor living products in Clearwater, Florida. Ask on WhatsApp, call, or buy in person at our counter.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://autopilothub214.github.io/vanguard-website/images/hero/warehouse.jpg">
+  <meta name="theme-color" content="#081C3F">
+
+  <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<!--
+  HOW TO EDIT THIS PAGE
+  - The ENGLISH text is right here. Look for the EDIT notes.
+  - The SPANISH text is in js/translations.js. The data-i18n="name" tag links the two.
+    If you change the English, change the Spanish too.
+  - Phone, address, hours, menu, logo and WhatsApp messages are in js/site-config.js.
+-->
+
+<body data-file="for-buyers.html" data-message="product">
+
+  <!-- Ribbon, logo and menu: filled in from js/site-config.js -->
+  <div id="site-header"></div>
+  <script src="js/site-config.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/header.js"></script>
+
+  <main id="main">
+    <!-- =============== TOP: the shelf =============== -->
+    <section class="wrap buyers-top">
+      <div class="buyers-head">
+        <div>
+          <!-- EDIT: headline -->
+          <p class="eyebrow" data-i18n="buyers.eyebrow">For Buyers</p>
+          <h1 data-i18n="buyers.h1">What are you looking for?</h1>
+        </div>
+        <p class="lead" data-i18n="buyers.lead">Tap a box to ask about it on WhatsApp. Your message will already be started.</p>
+      </div>
+
+      <!-- EDIT: the boxes. The message each one sends is in js/site-config.js -->
+      <div class="rack">
+        <div class="shelf">
+          <h2 data-i18n="buyers.pool">Pool &amp; Spa</h2>
+          <div class="boxes">
+            <a class="box" data-wa="chemicals" href="contact.html">
+              <i class="icon icon-chemicals"></i>
+              <span class="box-name" data-i18n="buyers.chemicals">Chemicals</span>
+              <span class="box-ask"><span data-i18n="buyers.ask">Ask</span><i class="icon icon-chat"></i></span>
+            </a>
+            <a class="box" data-wa="equipment" href="contact.html">
+              <i class="icon icon-equipment"></i>
+              <span class="box-name" data-i18n="buyers.equipment">Equipment</span>
+              <span class="box-ask"><span data-i18n="buyers.ask">Ask</span><i class="icon icon-chat"></i></span>
+            </a>
+            <a class="box" data-wa="parts" href="contact.html">
+              <i class="icon icon-parts"></i>
+              <span class="box-name" data-i18n="buyers.parts">Parts</span>
+              <span class="box-ask"><span data-i18n="buyers.ask">Ask</span><i class="icon icon-chat"></i></span>
+            </a>
+          </div>
+        </div>
+        <div class="shelf">
+          <h2 data-i18n="buyers.outdoor">Outdoor Living</h2>
+          <div class="boxes">
+            <a class="box" data-wa="kitchens" href="contact.html">
+              <i class="icon icon-kitchens"></i>
+              <span class="box-name" data-i18n="buyers.kitchens">Kitchens</span>
+              <span class="box-ask"><span data-i18n="buyers.ask">Ask</span><i class="icon icon-chat"></i></span>
+            </a>
+            <a class="box" data-wa="lighting" href="contact.html">
+              <i class="icon icon-lighting"></i>
+              <span class="box-name" data-i18n="buyers.lighting">Lighting</span>
+              <span class="box-ask"><span data-i18n="buyers.ask">Ask</span><i class="icon icon-chat"></i></span>
+            </a>
+            <a class="box" data-wa="furniture" href="contact.html">
+              <i class="icon icon-furniture"></i>
+              <span class="box-name" data-i18n="buyers.furniture">Furniture</span>
+              <span class="box-ask"><span data-i18n="buyers.ask">Ask</span><i class="icon icon-chat"></i></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="something-else">
+        <p data-i18n="buyers.else">Something else?</p>
+        <div class="actions">
+          <a class="send" data-wa="product" href="contact.html"><span data-wa-text>Hi! I'm looking for a product.</span></a>
+          <a class="btn btn-navy" data-phone href="contact.html"><i class="icon icon-phone"></i><span data-site="phone">Call us</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============== BUY ONLINE (AMAZON) ===============
+         Hidden until a product is switched on in js/products.js.
+         Add names, photos and Amazon links there, not here. -->
+    <section class="wrap last" id="online" data-when-online hidden>
+      <h2 data-i18n="buyers.online.h">Buy online.</h2>
+      <p class="online-text" id="online-text"></p>
+      <div class="products" id="product-list"></div>
+    </section>
+
+    <!-- =============== BUY IN PERSON =============== -->
+    <section class="white">
+      <div class="wrap section photo-text">
+        <img class="photo" src="images/gallery/about-stock.jpg" width="700" height="470" loading="lazy" alt="Stacked boxes and a yellow forklift inside the warehouse" data-i18n-alt="alt.stock">
+        <div class="counter">
+          <!-- EDIT: the counter. The first line shows while nothing is sold online, the second when something is. -->
+          <h2 data-i18n="buyers.counter.h">Pick it up in person.</h2>
+          <p class="counter-text" data-when-offline data-i18n="buyers.counter.all">Our products are sold only at our Clearwater counter. Ask first, so we can check we have it.</p>
+          <p class="counter-text" data-when-online hidden data-i18n="buyers.counter.most">Most products are sold only at our Clearwater counter. Ask first, so we can check we have it.</p>
+          <p class="where strong"><span data-site="street"></span><br><span data-site="city"></span></p>
+          <p class="where" data-site="hours"></p>
+          <p class="note" data-i18n="buyers.counter.tbc">[Who can buy at the counter: to be confirmed]</p>
+          <a class="text-link" data-map href="contact.html" data-i18n="directions">Get directions</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============== BUSINESSES AND ISLANDS =============== -->
+    <section class="wrap section two-asks">
+      <div>
+        <!-- EDIT -->
+        <h2 data-i18n="buyers.biz.h">Buying for a business?</h2>
+        <p data-i18n="buyers.biz.p">Pool pros, stores and builders: ask us for a quote.</p>
+        <a class="send" data-wa="quote" href="contact.html"><span data-wa-text>Hi! I'd like a quote for my business.</span></a>
+      </div>
+      <div>
+        <!-- EDIT -->
+        <h2 data-i18n="buyers.isl.h">In Puerto Rico or the Caribbean?</h2>
+        <p data-i18n="buyers.isl.p">Ask us what we can send your way.</p>
+        <a class="send" data-wa="caribbean" href="contact.html"><span data-wa-text>Hi! I'm in the Caribbean. Can you help?</span></a>
+      </div>
+    </section>
+
+    <!-- Contact box: the words are in js/translations.js, the details in js/site-config.js -->
+    <section class="wrap last" data-contact-box="product"></section>
+  </main>
+
+  <!-- Footer and phone bar: filled in from js/site-config.js -->
+  <div id="site-footer"></div>
+  <script src="js/products.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>

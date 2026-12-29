@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <!-- A broken link can be in any folder. This tells the page where the site's files are.
+       It works on github.io and on a custom domain. -->
+  <script>
+    if (location.protocol !== 'file:') {
+      document.write('<base href="' + (/\.github\.io$/.test(location.hostname) ? '/' + location.pathname.split('/')[1] + '/' : '/') + '">');
+    }
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="nf.title">Page not found | Vanguard Logistics Solutions</title>
+  <meta name="description" data-i18n-content="nf.desc" content="We couldn't find this page.">
+
+  <!-- DRAFT: asks Google not to list this page. Delete the next line on launch day. -->
+  <meta name="robots" content="noindex">
+
+  <!-- Link preview (shows when the page is shared) -->
+  <meta property="og:title" content="Page not found | Vanguard Logistics Solutions">
+  <meta property="og:description" content="We couldn't find this page.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://autopilothub214.github.io/vanguard-website/images/hero/warehouse.jpg">
+  <meta name="theme-color" content="#081C3F">
+
+  <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<!--
+  HOW TO EDIT THIS PAGE
+  - The ENGLISH text is right here. Look for the EDIT notes.
+  - The SPANISH text is in js/translations.js. The data-i18n="name" tag links the two.
+    If you change the English, change the Spanish too.
+  - Phone, address, hours, menu, logo and WhatsApp messages are in js/site-config.js.
+-->
+
+<body data-file="404.html" data-message="general">
+
+  <!-- Ribbon, logo and menu: filled in from js/site-config.js -->
+  <div id="site-header"></div>
+  <script src="js/site-config.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/header.js"></script>
+
+  <main id="main">
+    <section class="wrap nf">
+      <div>
+        <!-- EDIT -->
+        <p class="eyebrow" data-i18n="nf.eyebrow">Page not found</p>
+        <h1 data-i18n="nf.h1">This one isn't on the shelf.</h1>
+        <p class="lead" data-i18n="nf.p">The link may be old, or the address may have a typo. Let's get you back.</p>
+        <a class="btn btn-navy" href="index.html"><span data-i18n="nf.btn">Go to Home</span><i class="icon icon-arrow"></i></a>
+        <div class="nf-links">
+          <a class="text-link" href="for-brands.html" data-i18n="nf.brands">For Brands</a>
+          <a class="text-link" href="for-buyers.html" data-i18n="nf.buyers">For Buyers</a>
+          <a class="text-link" data-wa="general" href="contact.html">WhatsApp</a>
+          <a class="text-link" data-phone href="contact.html" data-site="phone">Call us</a>
+        </div>
+      </div>
+      <!-- The picture of the shelf with a missing box -->
+      <div class="rack" aria-hidden="true">
+        <div class="shelf"><span></span><span></span><span></span></div>
+        <div class="shelf"><span></span><span class="missing"></span><span></span></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer and phone bar: filled in from js/site-config.js -->
+  <div id="site-footer"></div>
+  <script src="js/products.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>

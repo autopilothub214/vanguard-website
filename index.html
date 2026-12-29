@@ -2,318 +2,137 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vanguard Logistics Solutions | Tampa Bay Pool Supply Distribution Hub</title>
-  <meta id="meta-desc" name="description" content="Tampa Bay warehouse and distribution hub for pool, spa and outdoor living brands. Storage, fulfillment, pickup, delivery and sales support with reach to the US, Puerto Rico and the Caribbean." />
-  <meta name="theme-color" content="#0B1A3D" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="home.title">Vanguard Logistics Solutions | Tampa Bay Hub for Pool and Outdoor Products</title>
+  <meta name="description" data-i18n-content="home.desc" content="We store, deliver and help sell pool, spa and outdoor living products from Clearwater, Florida, with reach to the US, Puerto Rico and the Caribbean.">
 
-  <!-- Link preview (shows when the site is shared) -->
-  <meta property="og:title" content="Vanguard Logistics Solutions | Tampa Bay Pool Supply Hub" />
-  <meta property="og:description" content="Sell to pool pros without opening a warehouse. Storage, fulfillment, delivery and sales support from one Tampa Bay hub." />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="images/hero/warehouse.jpg" />
+  <!-- DRAFT: asks Google not to list this page. Delete the next line on launch day. -->
+  <meta name="robots" content="noindex">
 
-  <link rel="stylesheet" href="css/styles.css" />
+  <!-- Link preview (shows when the page is shared) -->
+  <meta property="og:title" content="Vanguard Logistics Solutions | Tampa Bay Hub for Pool and Outdoor Products">
+  <meta property="og:description" content="We store, deliver and help sell pool, spa and outdoor living products from Clearwater, Florida, with reach to the US, Puerto Rico and the Caribbean.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://autopilothub214.github.io/vanguard-website/images/hero/warehouse.jpg">
+  <meta name="theme-color" content="#081C3F">
 
-  <!-- Helps Google show the business in local search -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Vanguard Logistics Solutions",
-    "description": "Tampa Bay pool supply distribution hub: storage, order fulfillment, pickup, delivery and sales support.",
-    "telephone": "+13059898042",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "11201 49th St N, Unit B1",
-      "addressLocality": "Clearwater",
-      "addressRegion": "FL",
-      "postalCode": "33762",
-      "addressCountry": "US"
-    },
-    "knowsLanguage": ["en", "es"]
-  }
-  </script>
+  <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <!--
-  HOW THE TWO LANGUAGES WORK
-  - The ENGLISH text is written right here in this file.
-  - The SPANISH text lives in js/translations.js.
-  - Each translated piece has a data-i18n="name" tag that links the two.
-  - To change wording: edit the English here AND the Spanish in js/translations.js.
+  HOW TO EDIT THIS PAGE
+  - The ENGLISH text is right here. Look for the EDIT notes.
+  - The SPANISH text is in js/translations.js. The data-i18n="name" tag links the two.
+    If you change the English, change the Spanish too.
+  - Phone, address, hours, menu, logo and WhatsApp messages are in js/site-config.js.
 -->
 
-<body>
+<body data-file="index.html" data-message="general">
 
-  <!-- Draft ribbon: turn off with  mockup: false  in js/site-config.js -->
-  <div class="mockup-ribbon" id="mockup-ribbon" hidden data-i18n="ribbon">DRAFT MOCKUP: for client review only. Content and photos are subject to change.</div>
-
-  <!-- =============== HEADER / MENU =============== -->
-  <header class="site-header" id="top">
-    <a class="logo" href="#top" aria-label="Vanguard Logistics Solutions, back to top" data-i18n-aria="logo.aria">
-      <img src="images/logo/vanguard-logo-header.png" alt="Vanguard Logistics Solutions logo" width="180" height="55" />
-    </a>
-
-    <!-- The menu links are filled in from js/site-config.js -->
-    <nav class="main-nav" id="main-nav" aria-label="Main menu" data-i18n-aria="nav.aria"></nav>
-
-    <!-- Language switch: shows the language you can switch TO -->
-    <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Cambiar a español">ES</button>
-
-    <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
-      <span></span><span></span><span></span>
-    </button>
-  </header>
-
-  <main>
-
-    <!-- =============== HERO =============== -->
-    <section class="hero">
-      <div class="hero-inner">
-        <div class="hero-text">
-          <span class="pill" data-i18n="hero.pill">Tampa Bay &middot; Pool Supply Distribution</span>
-          <!-- EDIT: main headline -->
-          <h1 data-i18n="hero.title">Your Tampa Bay hub with reach to the US, Puerto Rico &amp; the Caribbean.</h1>
-          <!-- EDIT: sub-headline -->
-          <p class="lead" data-i18n="hero.lead">Sell to pool pros without opening a warehouse. We store, fulfill, deliver and help sell your products from one insured Tampa Bay hub.</p>
-          <div class="btn-row">
-            <a href="#contact" class="btn btn-orange" data-i18n="hero.cta">Book a pilot</a>
-            <a href="#" class="btn btn-outline" data-site-phone-link data-phone-prefix>Call us</a>
-          </div>
-        </div>
-        <div class="hero-photo">
-          <img src="images/hero/warehouse.jpg" alt="Inside the Vanguard Tampa Bay warehouse: forklift and pallet racking stocked with pool products" data-i18n-alt="hero.alt" />
-        </div>
-      </div>
-    </section>
-
-    <!-- =============== WHAT WE DO / WHO WE HELP / WHY =============== -->
-    <section class="section wrap" id="about-us">
-      <div class="three-col">
-        <div class="col">
-          <h2 class="eyebrow" data-i18n="intro.what.h">What we do</h2>
-          <!-- EDIT -->
-          <p data-i18n="intro.what.p">Storage, order fulfillment, a retail counter, pickup &amp; delivery, and distribution support, all from one Tampa Bay hub.</p>
-        </div>
-        <div class="col">
-          <h2 class="eyebrow" data-i18n="intro.who.h">Who we help</h2>
-          <!-- EDIT -->
-          <p data-i18n="intro.who.p">Pool chemical, equipment, parts and accessory brands that want new sales without a local footprint.</p>
-        </div>
-        <div class="col">
-          <h2 class="eyebrow" data-i18n="intro.why.h">Why it matters</h2>
-          <!-- EDIT -->
-          <p data-i18n="intro.why.p">Serve the US, Puerto Rico and the Caribbean without the cost, lease or risk of your own location. We are fully insured.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- =============== SERVICES (9 ways) =============== -->
-    <section class="section section-tint" id="services">
-      <div class="wrap">
-        <h2 class="eyebrow" data-i18n="svc.eyebrow">What we do</h2>
-        <h3 class="section-title" data-i18n="svc.title">Nine ways we support your growth.</h3>
-        <!-- EDIT: add, remove or reword items. Keep the same <li> pattern. -->
-        <ol class="service-grid">
-          <li><span class="num">01</span><div><strong data-i18n="svc.1.h">Brand-owned inventory storage</strong><p data-i18n="svc.1.p">Your stock stays yours, safe and organized in our warehouse.</p></div></li>
-          <li><span class="num">02</span><div><strong data-i18n="svc.2.h">Local pickup for pool pros</strong><p data-i18n="svc.2.p">Pool professionals pick up at our Clearwater counter.</p></div></li>
-          <li><span class="num">03</span><div><strong data-i18n="svc.3.h">Delivery to distributors, builders &amp; retail</strong><p data-i18n="svc.3.p">Our Sprinter van fleet puts product where it's needed.</p></div></li>
-          <li><span class="num">04</span><div><strong data-i18n="svc.4.h">Order fulfillment support</strong><p data-i18n="svc.4.p">Orders picked, packed and shipped for you.</p></div></li>
-          <li><span class="num">05</span><div><strong data-i18n="svc.5.h">Tabletop &amp; demo events</strong><p data-i18n="svc.5.p">We show your products to the people who buy them.</p></div></li>
-          <li><span class="num">06</span><div><strong data-i18n="svc.6.h">Retail visibility</strong><p data-i18n="svc.6.p">Your brand on the counter and in front of customers.</p></div></li>
-          <li><span class="num">07</span><div><strong data-i18n="svc.7.h">Inventory &amp; sales reporting</strong><p data-i18n="svc.7.p">Simple reports so you know what's moving.</p></div></li>
-          <li><span class="num">08</span><div><strong data-i18n="svc.8.h">Monthly product training</strong><p data-i18n="svc.8.p">Pros learn your products from hands-on sessions.</p></div></li>
-          <li><span class="num">09</span><div><strong data-i18n="svc.9.h">Sprinter van fleet</strong><p data-i18n="svc.9.p">Our own vehicles for reliable local delivery.</p></div></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- =============== MANUFACTURERS + MARKETS =============== -->
-    <section class="section wrap" id="manufacturers">
-      <div class="split">
-        <div class="cta-box">
-          <h2 class="eyebrow eyebrow-teal" data-i18n="mfr.eyebrow">Manufacturers</h2>
-          <!-- EDIT -->
-          <h3 data-i18n="mfr.title">Want us to represent your brand?</h3>
-          <p data-i18n="mfr.p">Start with a Tampa Bay pilot: pick a few SKUs, get simple reporting, and test demand before you scale.</p>
-          <ul class="tags">
-            <li data-i18n="mfr.tag1">Territory development</li>
-            <li data-i18n="mfr.tag2">Representation</li>
-            <li data-i18n="mfr.tag3">Product launches</li>
-            <li data-i18n="mfr.tag4">Dealer &amp; distributor development</li>
-          </ul>
-          <a href="#contact" class="btn btn-orange" data-i18n="mfr.cta">Start a pilot</a>
-        </div>
-
-        <div class="markets" id="markets">
-          <h2 class="visually-hidden" data-i18n="mkt.hidden">Markets we serve</h2>
-          <!-- EDIT: markets. Add/remove tiles. -->
-          <div class="tile"><strong data-i18n="mkt.1.h">Pool &amp; Spa</strong><span data-i18n="mkt.1.p">Chemicals &middot; equipment &middot; parts</span></div>
-          <div class="tile"><strong data-i18n="mkt.2.h">Outdoor Living</strong><span data-i18n="mkt.2.p">Kitchens &middot; lighting &middot; furniture</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =============== TERRITORY =============== -->
-    <section class="section section-navy" id="territory">
-      <div class="wrap territory">
-        <div class="territory-text">
-          <h2 class="eyebrow eyebrow-teal" data-i18n="ter.eyebrow">Territory</h2>
-          <!-- EDIT -->
-          <h3 class="section-title" data-i18n="ter.title">One Tampa Bay hub. A much bigger reach.</h3>
-          <p data-i18n="ter.p">Local pickup and van delivery around the Gulf Coast, with distribution to the rest of the US, Puerto Rico and the Caribbean.</p>
-        </div>
-        <!-- Rings graphic: drawn with CSS, no image needed -->
-        <div class="rings" role="img" aria-label="Map graphic: Tampa Bay hub in the center, then the Gulf Coast, then the US, Puerto Rico and the Caribbean" data-i18n-aria="ter.aria">
-          <div class="ring ring-3"><span class="ring-label" data-i18n="ter.r3">US &middot; Puerto Rico &middot; Caribbean</span></div>
-          <div class="ring ring-2"><span class="ring-label" data-i18n="ter.r2">Gulf Coast</span></div>
-          <div class="ring ring-1"><span class="hub-dot"></span><span class="ring-label" data-i18n="ter.r1">Tampa Bay hub</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =============== BRANDS =============== -->
-    <section class="section wrap" id="brands">
-      <h2 class="eyebrow" data-i18n="brands.eyebrow">Brands</h2>
-      <h3 class="section-title" data-i18n="brands.title">Brands we work with.</h3>
-      <!-- EDIT: replace each placeholder with an <img src="images/brands/name.png" alt="Brand name logo"> -->
-      <div class="brand-row">
-        <div class="brand-logo" data-i18n="brands.logo">Your logo</div>
-        <div class="brand-logo" data-i18n="brands.logo">Your logo</div>
-        <div class="brand-logo" data-i18n="brands.logo">Your logo</div>
-        <div class="brand-logo" data-i18n="brands.logo">Your logo</div>
-        <div class="brand-logo" data-i18n="brands.logo">Your logo</div>
-        <div class="brand-logo" data-i18n="brands.logo">Your logo</div>
-      </div>
-      <p class="note" data-i18n="brands.note">Demo: brand logos will be added once approved by each brand.</p>
-    </section>
-
-    <!-- =============== PRODUCTS (placeholder: real products arrive after the client meeting) =============== -->
-    <section class="section section-tint" id="products">
-      <div class="wrap">
-        <h2 class="eyebrow" data-i18n="prod.eyebrow">Products</h2>
-        <h3 class="section-title" data-i18n="prod.title">Our product lineup.</h3>
-        <!-- EDIT: each <article> is one product. Replace the placeholder box with
-             <img src="images/products/name.jpg" alt="Describe the product">, then set the name,
-             price and the Amazon link on the button. Copy a whole <article> to add another. -->
-        <div class="product-grid">
-          <article class="product-card">
-            <div class="product-photo" data-i18n="prod.photo">Product photo</div>
-            <h4 data-i18n="prod.name">Product name</h4>
-            <p class="product-brand" data-i18n="prod.brand">Brand</p>
-            <p class="product-price" data-i18n="prod.price">$00.00</p>
-            <span class="btn btn-outline is-disabled" aria-disabled="true" data-i18n="prod.soon">Coming soon</span>
-          </article>
-          <article class="product-card">
-            <div class="product-photo" data-i18n="prod.photo">Product photo</div>
-            <h4 data-i18n="prod.name">Product name</h4>
-            <p class="product-brand" data-i18n="prod.brand">Brand</p>
-            <p class="product-price" data-i18n="prod.price">$00.00</p>
-            <span class="btn btn-outline is-disabled" aria-disabled="true" data-i18n="prod.soon">Coming soon</span>
-          </article>
-          <article class="product-card">
-            <div class="product-photo" data-i18n="prod.photo">Product photo</div>
-            <h4 data-i18n="prod.name">Product name</h4>
-            <p class="product-brand" data-i18n="prod.brand">Brand</p>
-            <p class="product-price" data-i18n="prod.price">$00.00</p>
-            <span class="btn btn-outline is-disabled" aria-disabled="true" data-i18n="prod.soon">Coming soon</span>
-          </article>
-          <article class="product-card">
-            <div class="product-photo" data-i18n="prod.photo">Product photo</div>
-            <h4 data-i18n="prod.name">Product name</h4>
-            <p class="product-brand" data-i18n="prod.brand">Brand</p>
-            <p class="product-price" data-i18n="prod.price">$00.00</p>
-            <span class="btn btn-outline is-disabled" aria-disabled="true" data-i18n="prod.soon">Coming soon</span>
-          </article>
-        </div>
-        <p class="note" data-i18n="prod.note">Demo: real products, photos and prices will be added once each brand approves.</p>
-      </div>
-    </section>
-
-    <!-- =============== SHOP (placeholder: Amazon checkout is set up after the seller account exists) =============== -->
-    <section class="section wrap" id="shop">
-      <h2 class="eyebrow" data-i18n="shop.eyebrow">Shop</h2>
-      <h3 class="section-title" data-i18n="shop.title">Order your way.</h3>
-      <div class="shop-grid">
-        <div class="shop-card">
-          <h4 data-i18n="shop.buy.h">Shop online</h4>
-          <p data-i18n="shop.buy.p">Add products to your cart and check out securely on Amazon. Coming soon.</p>
-          <!-- EDIT: when the Amazon account is live, change href="#shop" to the Amazon cart/store link. -->
-          <a class="btn btn-orange is-disabled" href="#shop" aria-disabled="true" data-i18n="shop.buy.cta">Cart coming soon</a>
-        </div>
-        <div class="shop-card">
-          <h4 data-i18n="shop.biz.h">Business &amp; dealer orders</h4>
-          <p data-i18n="shop.biz.p">Buying for a pool company, store or distributor? Ask us for wholesale pricing.</p>
-          <a class="btn btn-outline" href="#contact" data-i18n="shop.biz.cta">Request a quote</a>
-        </div>
-      </div>
-      <p class="note" data-i18n="shop.note">Demo: the shopping cart will connect to our Amazon seller account once it is set up.</p>
-    </section>
-
-    <!-- =============== ABOUT =============== -->
-    <section class="section section-tint" id="about">
-      <div class="wrap about">
-        <div class="about-photos">
-          <img src="images/gallery/about-racks.jpg" alt="Pallet racking stocked with pool products at the Vanguard hub" data-i18n-alt="about.alt1" loading="lazy" />
-          <img src="images/gallery/about-stock.jpg" alt="Forklift and pallets of product on the Vanguard warehouse floor" data-i18n-alt="about.alt2" loading="lazy" />
-        </div>
-        <div class="about-text">
-          <h2 class="eyebrow" data-i18n="about.eyebrow">About</h2>
-          <!-- EDIT: replace with the real story -->
-          <h3 class="section-title" data-i18n="about.title">A local team, fully insured, in the field every week.</h3>
-          <p data-i18n="about.p">Vanguard exists to give strong brands a real Tampa Bay presence, with monthly product training, demo days and reporting you can act on.</p>
-          <ul class="team">
-            <li><strong data-i18n="team.name">[Name]</strong><span data-i18n="team.r1">Founder &middot; [title]</span></li>
-            <li><strong data-i18n="team.name">[Name]</strong><span data-i18n="team.r2">Team member &middot; [title]</span></li>
-            <li><strong data-i18n="team.name">[Name]</strong><span data-i18n="team.r2">Team member &middot; [title]</span></li>
-          </ul>
-          <p class="note" data-i18n="about.note">Demo: team names and bios to be added.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- =============== CONTACT =============== -->
-    <section class="section wrap" id="contact">
-      <div class="contact-box">
-        <div>
-          <!-- EDIT -->
-          <h2 class="contact-title"><span data-i18n="contact.t1">Let's grow your</span> <span class="accent" data-i18n="contact.t2">market.</span></h2>
-          <p data-i18n="contact.p">Book a pilot at our Tampa Bay hub. Pick your SKUs, get simple reporting, and test demand before you scale.</p>
-        </div>
-        <!-- MOCKUP: the form is not connected yet. It will send to the client's email at launch. -->
-        <form class="contact-form" id="contact-form">
-          <label for="email" class="visually-hidden" data-i18n="contact.label">Your work email</label>
-          <input type="email" id="email" name="email" placeholder="Your work email" data-i18n-placeholder="contact.ph" required />
-          <button type="submit" class="btn btn-orange" data-i18n="contact.btn">Get a territory plan</button>
-          <p class="form-msg" id="form-msg" role="status"></p>
-        </form>
-      </div>
-
-      <div class="contact-details">
-        <div><span class="eyebrow" data-i18n="contact.call">Call</span><a href="#" data-site-phone-link></a></div>
-        <div><span class="eyebrow" data-i18n="contact.visit">Visit</span><span data-site="address"></span></div>
-        <div><span class="eyebrow" data-i18n="contact.hours">Hours</span><span data-site="hours"></span></div>
-        <div data-site-email-wrap hidden><span class="eyebrow" data-i18n="contact.email">Email</span><a href="#" data-site-email-link></a></div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- =============== FOOTER =============== -->
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p>&copy; <span id="year"></span> <span data-site="name"></span> &middot; Clearwater, FL</p>
-      <p><a href="#" data-site-phone-link></a></p>
-    </div>
-  </footer>
-
-  <!-- Sticky call button, phones only -->
-  <a href="#" class="call-bar" data-site-call-bar></a>
-
+  <!-- Ribbon, logo and menu: filled in from js/site-config.js -->
+  <div id="site-header"></div>
   <script src="js/site-config.js"></script>
   <script src="js/translations.js"></script>
+  <script src="js/header.js"></script>
+
+  <main id="main">
+    <!-- =============== TOP: headline, photo and the two doors =============== -->
+    <section class="wrap home-top">
+      <div class="home-text">
+        <!-- EDIT: main headline and the line under it -->
+        <h1 data-i18n="home.h1">Your Tampa Bay hub with reach to the US, Puerto Rico &amp; the Caribbean.</h1>
+        <p class="lead" data-i18n="home.lead">We store, deliver and help sell pool, spa and outdoor living products. How can we help?</p>
+      </div>
+      <img class="photo home-photo" src="images/gallery/about-stock.jpg" width="700" height="470" alt="Stacked boxes and a yellow forklift inside the warehouse" data-i18n-alt="alt.stock">
+
+      <div class="doors">
+        <!-- EDIT: orange door, for brands -->
+        <div class="door door-brands">
+          <p class="door-who" data-i18n="home.brands.who">I make products</p>
+          <h2 data-i18n="home.brands.h">For Brands</h2>
+          <p class="door-text"><span data-i18n="home.brands.p">Sell to pool pros without opening a warehouse. Pick a few products and test demand before you scale.</span></p>
+          <a class="btn btn-navy" href="for-brands.html"><span data-i18n="home.brands.btn">See how it works</span><i class="icon icon-arrow"></i></a>
+          <div class="door-send">
+            <p data-i18n="tap.or">Or tap to send this on WhatsApp</p>
+            <a class="send" data-wa="pilot" href="contact.html"><span data-wa-text>Hi! I'd like to talk about a pilot.</span></a>
+          </div>
+        </div>
+
+        <!-- EDIT: teal door, for buyers -->
+        <div class="door door-buyers">
+          <p class="door-who" data-i18n="home.buyers.who">I need products</p>
+          <h2 data-i18n="home.buyers.h">For Buyers</h2>
+          <p class="door-text"><span data-i18n="home.buyers.p">Pool, spa and outdoor living products. Tell us what you need, or buy in person at our Clearwater counter.</span>
+            <!-- Shows only when a product is switched on in js/products.js -->
+            <span data-when-online hidden data-i18n="home.buyers.online">Some products are on Amazon, too.</span></p>
+          <a class="btn btn-navy" href="for-buyers.html"><span data-i18n="home.buyers.btn">See how to buy</span><i class="icon icon-arrow"></i></a>
+          <div class="door-send">
+            <p data-i18n="tap.or">Or tap to send this on WhatsApp</p>
+            <a class="send" data-wa="product" href="contact.html"><span data-wa-text>Hi! I'm looking for a product.</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============== QUESTIONS AND ANSWERS =============== -->
+    <section class="white">
+      <div class="wrap section">
+        <!-- EDIT: questions (in bubbles) and answers -->
+        <h2 data-i18n="home.qa.h">Good questions, short answers.</h2>
+        <div class="answers">
+        <div class="answer">
+          <p class="ask" data-i18n="home.qa.1q">Where does the stock go?</p>
+          <div>
+            <h3 data-i18n="home.qa.1h">We store it.</h3>
+            <p><span data-i18n="home.qa.1p">Inventory storage, order fulfillment, and inventory and sales reports.</span></p>
+          </div>
+        </div>
+        <div class="answer">
+          <p class="ask" data-i18n="home.qa.2q">How does it reach people?</p>
+          <div>
+            <h3 data-i18n="home.qa.2h">We deliver it.</h3>
+            <p><span data-i18n="home.qa.2p">Local pickup, plus delivery to distributors, builders and retail.</span></p>
+          </div>
+        </div>
+        <div class="answer">
+          <p class="ask ask-key" data-i18n="home.qa.3q">Who helps it sell?</p>
+          <div>
+            <h3 data-i18n="home.qa.3h">We do that too.</h3>
+            <p><span data-i18n="home.qa.3p">Demo events, retail visibility and product training for pros.</span></p>
+          </div>
+        </div>
+        <div class="answer">
+          <p class="ask" data-i18n="home.qa.4q">How far do you reach?</p>
+          <div>
+            <h3 data-i18n="home.qa.4h">Tampa Bay, the US, Puerto Rico &amp; the Caribbean.</h3>
+            <p><span data-i18n="home.qa.4p">Buying from the islands? Ask us what we can send your way.</span></p>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============== BRANDS WE CARRY =============== -->
+    <section class="wrap section photo-text">
+      <img class="photo" src="images/gallery/about-racks.jpg" width="760" height="500" loading="lazy" alt="Warehouse with boxed products on orange racks and a yellow forklift" data-i18n-alt="alt.racks">
+      <div class="carry">
+        <!-- EDIT: change this when the brand list is ready -->
+        <h2 data-i18n="home.carry.h">Which brands do you carry?</h2>
+        <p data-i18n="home.carry.p">Our brand list isn't on the site yet. Send us a message and ask what we carry today.</p>
+        <a class="btn btn-navy" data-wa="brands" href="contact.html"><i class="icon icon-chat"></i><span data-i18n="home.carry.btn">Ask on WhatsApp</span></a>
+      </div>
+    </section>
+
+    <!-- Contact box: the words are in js/translations.js, the details in js/site-config.js -->
+    <section class="wrap last" data-contact-box="general"></section>
+  </main>
+
+  <!-- Footer and phone bar: filled in from js/site-config.js -->
+  <div id="site-footer"></div>
+  <script src="js/products.js"></script>
   <script src="js/script.js"></script>
 </body>
 

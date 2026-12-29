@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="about.title">About | Vanguard Logistics Solutions</title>
+  <meta name="description" data-i18n-content="about.desc" content="Vanguard is a local hub in Clearwater, Florida, for brands and buyers of pool, spa and outdoor living products.">
+
+  <!-- DRAFT: asks Google not to list this page. Delete the next line on launch day. -->
+  <meta name="robots" content="noindex">
+
+  <!-- Link preview (shows when the page is shared) -->
+  <meta property="og:title" content="About | Vanguard Logistics Solutions">
+  <meta property="og:description" content="Vanguard is a local hub in Clearwater, Florida, for brands and buyers of pool, spa and outdoor living products.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://autopilothub214.github.io/vanguard-website/images/hero/warehouse.jpg">
+  <meta name="theme-color" content="#081C3F">
+
+  <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<!--
+  HOW TO EDIT THIS PAGE
+  - The ENGLISH text is right here. Look for the EDIT notes.
+  - The SPANISH text is in js/translations.js. The data-i18n="name" tag links the two.
+    If you change the English, change the Spanish too.
+  - Phone, address, hours, menu, logo and WhatsApp messages are in js/site-config.js.
+-->
+
+<body data-file="about.html" data-message="general">
+
+  <!-- Ribbon, logo and menu: filled in from js/site-config.js -->
+  <div id="site-header"></div>
+  <script src="js/site-config.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/header.js"></script>
+
+  <main id="main">
+    <!-- =============== TOP: headline and photos =============== -->
+    <section class="wrap section about-top">
+      <div class="about-head">
+        <!-- EDIT: headline and the line beside it -->
+        <h1 data-i18n="about.h1">One local hub for brands and buyers.</h1>
+        <p class="lead" data-i18n="about.lead">We store, deliver and help sell pool, spa and outdoor living products from Clearwater, in Tampa Bay.</p>
+      </div>
+
+      <!-- EDIT: PHOTOS. To add one, put the file in images/gallery/ (under 300KB, lowercase
+           name, no spaces), then copy an <img> line below and change src and alt.
+           alt = a short description for people who can't see the photo.
+           For the Spanish description, give it a new data-i18n-alt name and add that
+           name to js/translations.js. Extra photos line up by themselves. -->
+      <div class="photos">
+        <img src="images/hero/warehouse.jpg" alt="Inside the warehouse: a yellow forklift, pallets of boxes and stocked orange racks" data-i18n-alt="alt.warehouse">
+        <img src="images/gallery/about-racks.jpg" alt="Warehouse with boxed products on orange racks and a yellow forklift" data-i18n-alt="alt.racks">
+        <img src="images/gallery/about-stock.jpg" alt="Stacked boxes and a yellow forklift inside the warehouse" data-i18n-alt="alt.stock">
+      </div>
+    </section>
+
+    <!-- =============== WHY WE'RE HERE =============== -->
+    <section class="white">
+      <div class="wrap section">
+        <!-- EDIT: questions (in bubbles) and answers -->
+        <h2 data-i18n="about.why.h">Why we're here.</h2>
+        <div class="answers answers-top">
+        <div class="answer">
+          <p class="ask" data-i18n="about.1q">What do brands get?</p>
+          <div>
+            <h3 data-i18n="about.1h">A place to sell from.</h3>
+            <p><span data-i18n="about.1p">They reach new customers without the cost, lease or risk of their own location.</span></p>
+          </div>
+        </div>
+        <div class="answer">
+          <p class="ask" data-i18n="about.2q">What do buyers get?</p>
+          <div>
+            <h3 data-i18n="about.2h">Products close by.</h3>
+            <p><span data-i18n="about.2p">They can ask a person, then pick up what they need at our counter.</span></p>
+          </div>
+        </div>
+        <div class="answer">
+          <p class="ask" data-i18n="about.3q">Can I trust you?</p>
+          <div>
+            <h3 data-i18n="about.3h">Come and see us.</h3>
+            <p><span data-i18n="about.3p">We're a real place, with an address and a phone we answer during our hours:</span> <span data-site="hours"></span>.</p>
+          </div>
+        </div>
+        <div class="answer">
+          <p class="ask ask-key" data-i18n="about.4q">Who will I talk to?</p>
+          <div>
+            <h3 data-i18n="about.4h">Say hello and find out.</h3>
+            <p><span data-i18n="about.4p">Our team's names and photos aren't on the site yet.</span></p>
+            <a class="btn btn-navy" data-wa="general" href="contact.html"><i class="icon icon-chat"></i><span data-i18n="about.4btn">Say hello on WhatsApp</span></a>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+    <div class="section-gap"></div>
+
+    <!-- Contact box: the words are in js/translations.js, the details in js/site-config.js -->
+    <section class="wrap last" data-contact-box="general"></section>
+  </main>
+
+  <!-- Footer and phone bar: filled in from js/site-config.js -->
+  <div id="site-footer"></div>
+  <script src="js/products.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>

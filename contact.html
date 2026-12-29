@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="contact.title">Contact | Vanguard Logistics Solutions</title>
+  <meta name="description" data-i18n-content="contact.desc" content="Message Vanguard on WhatsApp, call, or visit our counter in Clearwater, Florida.">
+
+  <!-- DRAFT: asks Google not to list this page. Delete the next line on launch day. -->
+  <meta name="robots" content="noindex">
+
+  <!-- Link preview (shows when the page is shared) -->
+  <meta property="og:title" content="Contact | Vanguard Logistics Solutions">
+  <meta property="og:description" content="Message Vanguard on WhatsApp, call, or visit our counter in Clearwater, Florida.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://autopilothub214.github.io/vanguard-website/images/hero/warehouse.jpg">
+  <meta name="theme-color" content="#081C3F">
+
+  <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<!--
+  HOW TO EDIT THIS PAGE
+  - The ENGLISH text is right here. Look for the EDIT notes.
+  - The SPANISH text is in js/translations.js. The data-i18n="name" tag links the two.
+    If you change the English, change the Spanish too.
+  - Phone, address, hours, menu, logo and WhatsApp messages are in js/site-config.js.
+-->
+
+<body data-file="contact.html" data-message="general">
+
+  <!-- Ribbon, logo and menu: filled in from js/site-config.js -->
+  <div id="site-header"></div>
+  <script src="js/site-config.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/header.js"></script>
+
+  <main id="main">
+    <!-- =============== PICK A MESSAGE =============== -->
+    <section class="wrap contact-top">
+      <div>
+        <!-- EDIT: headline and the line under it -->
+        <h1 data-i18n="contact.h1">Say hello.</h1>
+        <p class="lead" data-i18n="contact.lead">Tap the message that fits. It opens in WhatsApp, ready to send. You can change the words first.</p>
+        <p class="note" data-wa-note></p>
+      </div>
+      <!-- The messages are in js/site-config.js -->
+      <div class="messages">
+        <a class="send is-orange" data-wa="pilot" href="contact.html"><span data-wa-text>Hi! I'd like to talk about a pilot.</span></a>
+        <a class="send is-teal" data-wa="product" href="contact.html"><span data-wa-text>Hi! I'm looking for a product.</span></a>
+        <a class="send" data-wa="quote" href="contact.html"><span data-wa-text>Hi! I'd like a quote for my business.</span></a>
+        <a class="send" data-wa="general" href="contact.html"><span data-wa-text>Hi! I have a question.</span></a>
+      </div>
+    </section>
+
+    <!-- =============== PHONE, HOURS, COUNTER =============== -->
+    <section class="white">
+      <div class="wrap contact-facts">
+        <div>
+          <h2 data-i18n="contact.talk">Rather talk?</h2>
+          <a class="btn btn-navy" data-phone href="contact.html"><i class="icon icon-phone"></i><span data-site="phone">Call us</span></a>
+        </div>
+        <div>
+          <h2 data-i18n="contact.hours">Hours</h2>
+          <p class="strong" data-site="hours"></p>
+          <p data-i18n="contact.after">After hours? Send a WhatsApp message.</p>
+        </div>
+        <div>
+          <h2 data-i18n="contact.counter">Counter</h2>
+          <p class="strong"><span data-site="street"></span><br><span data-site="city"></span></p>
+          <a class="text-link" data-map href="contact.html" data-i18n="directions">Get directions</a>
+        </div>
+      </div>
+    </section>
+    <div class="contact-gap"></div>
+  </main>
+
+  <!-- Footer and phone bar: filled in from js/site-config.js -->
+  <div id="site-footer"></div>
+  <script src="js/products.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>

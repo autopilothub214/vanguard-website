@@ -1,149 +1,203 @@
 // =====================================================
-// SPANISH TEXT  (the English text is written in index.html)
+// SPANISH TEXT
 //
-// Each line below matches a  data-i18n="name"  tag in index.html.
-// To change the Spanish wording, edit the text AFTER the colon.
+// PART 1 (ES): the Spanish for each page. The English is written in the
+//   .html files. Each line matches a  data-i18n="name"  tag there.
+// PART 2 (SHARED): words used on every page (menu, footer, contact box),
+//   in English and Spanish.
+//
+// To change wording, edit the text AFTER the colon.
 // Keep the quotes " " and the comma at the end of each line.
 // =====================================================
 
 const ES = {
-  // ----- Page title & description (Google and browser tab) -----
-  "meta.title": "Vanguard Logistics Solutions | Centro de distribución de suministros para piscinas en Tampa Bay",
-  "meta.description": "Almacén y centro de distribución en Tampa Bay para marcas de piscinas, spas y vida al aire libre. Almacenamiento, cumplimiento de pedidos, recogida, entrega y apoyo de ventas con alcance a EE. UU., Puerto Rico y el Caribe.",
+  "tbc": "[por confirmar]",
+  "tap.send": "Toque para enviar esto por WhatsApp",
+  "tap.or": "O toque para enviar esto por WhatsApp",
+  "directions": "Cómo llegar",
 
-  // ----- Top of page -----
-  "ribbon": "BORRADOR DE DEMOSTRACIÓN: solo para revisión del cliente. El contenido y las fotos pueden cambiar.",
-  "logo.aria": "Vanguard Logistics Solutions, volver al inicio",
-  "nav.aria": "Menú principal",
+  // ----- Photos (read aloud for people who can't see them) -----
+  "alt.stock": "Cajas apiladas y un montacargas amarillo dentro del almacén",
+  "alt.racks": "Almacén con productos en cajas sobre estantes naranjas y un montacargas amarillo",
+  "alt.warehouse": "Interior del almacén: un montacargas amarillo, tarimas con cajas y estantes naranjas llenos",
 
-  // ----- Hero -----
-  "hero.pill": "Tampa Bay · Distribución de suministros para piscinas",
-  "hero.title": "Su centro de distribución en Tampa Bay, con alcance a EE. UU., Puerto Rico y el Caribe.",
-  "hero.lead": "Venda a profesionales de piscinas sin abrir un almacén. Almacenamos, despachamos, entregamos y ayudamos a vender sus productos desde un solo centro asegurado en Tampa Bay.",
-  "hero.cta": "Reserve un piloto",
-  "hero.alt": "Interior del almacén de Vanguard en Tampa Bay: montacargas y estantes con productos para piscinas",
+  // ----- Home (index.html) -----
+  "home.title": "Vanguard Logistics Solutions | Centro de distribución en Tampa Bay para piscinas y exteriores",
+  "home.desc": "Almacenamos, entregamos y ayudamos a vender productos para piscinas, spas y exteriores desde Clearwater, Florida, con alcance a EE. UU., Puerto Rico y el Caribe.",
+  "home.h1": "Su centro en Tampa Bay con alcance a EE. UU., Puerto Rico y el Caribe.",
+  "home.lead": "Almacenamos, entregamos y ayudamos a vender productos para piscinas, spas y exteriores. ¿Cómo podemos ayudarle?",
+  "home.brands.who": "Fabrico productos",
+  "home.brands.h": "Para marcas",
+  "home.brands.p": "Venda a profesionales de piscinas sin abrir un almacén. Elija unos pocos productos y pruebe la demanda antes de crecer.",
+  "home.brands.btn": "Vea cómo funciona",
+  "home.buyers.who": "Necesito productos",
+  "home.buyers.h": "Para compradores",
+  "home.buyers.p": "Productos para piscinas, spas y exteriores. Díganos qué necesita o compre en persona en nuestro mostrador de Clearwater.",
+  "home.buyers.online": "Algunos productos también están en Amazon.",
+  "home.buyers.btn": "Vea cómo comprar",
+  "home.qa.h": "Buenas preguntas, respuestas cortas.",
+  "home.qa.1q": "¿Dónde se guarda la mercancía?",
+  "home.qa.1h": "La almacenamos.",
+  "home.qa.1p": "Almacenamiento de inventario, preparación de pedidos e informes de inventario y ventas.",
+  "home.qa.2q": "¿Cómo llega a la gente?",
+  "home.qa.2h": "La entregamos.",
+  "home.qa.2p": "Recogida local y entrega a distribuidores, constructores y tiendas.",
+  "home.qa.3q": "¿Quién ayuda a venderla?",
+  "home.qa.3h": "De eso también nos encargamos.",
+  "home.qa.3p": "Demostraciones, visibilidad en tiendas y capacitación de productos para profesionales.",
+  "home.qa.4q": "¿Hasta dónde llegan?",
+  "home.qa.4h": "Tampa Bay, EE. UU., Puerto Rico y el Caribe.",
+  "home.qa.4p": "¿Compra desde las islas? Pregúntenos qué le podemos enviar.",
+  "home.carry.h": "¿Qué marcas tienen?",
+  "home.carry.p": "Nuestra lista de marcas todavía no está en el sitio. Envíenos un mensaje y pregunte qué tenemos hoy.",
+  "home.carry.btn": "Pregunte por WhatsApp",
 
-  // ----- Three columns -----
-  "intro.what.h": "Qué hacemos",
-  "intro.what.p": "Almacenamiento, cumplimiento de pedidos, mostrador de venta, recogida y entrega, y apoyo de distribución, todo desde un solo centro en Tampa Bay.",
-  "intro.who.h": "A quiénes ayudamos",
-  "intro.who.p": "Marcas de químicos, equipos, repuestos y accesorios para piscinas que quieren nuevas ventas sin tener presencia local.",
-  "intro.why.h": "Por qué importa",
-  "intro.why.p": "Atienda EE. UU., Puerto Rico y el Caribe sin el costo, el contrato de arrendamiento ni el riesgo de tener su propia ubicación. Estamos plenamente asegurados.",
+  // ----- For Brands (for-brands.html) -----
+  "brands.title": "Para marcas | Vanguard Logistics Solutions",
+  "brands.desc": "Venda a profesionales de piscinas sin abrir un almacén. Almacenamos, entregamos y ayudamos a vender sus productos desde Tampa Bay. Empiece con una prueba piloto.",
+  "brands.eyebrow": "Para marcas",
+  "brands.h1": "Venda a profesionales de piscinas sin abrir un almacén.",
+  "brands.lead": "Use nuestro centro en Tampa Bay en lugar de pagar por un local propio. Empiece con una prueba pequeña. La llamamos prueba piloto.",
+  "brands.pilot.h": "Cómo funciona la prueba piloto",
+  "brands.pilot.1h": "Elija unos pocos productos.",
+  "brands.pilot.1p": "Usted decide qué probar primero.",
+  "brands.pilot.2h": "Reciba informes sencillos.",
+  "brands.pilot.2p": "Vea su inventario y sus ventas.",
+  "brands.pilot.3h": "Pruebe la demanda y luego crezca.",
+  "brands.pilot.3p": "Crezca cuando ya sepa qué se vende.",
+  "brands.serv.h": "Lo que hacemos por usted.",
+  "brands.store.h": "Lo almacenamos.",
+  "brands.store.1": "Almacenamiento de inventario",
+  "brands.store.2": "Preparación de pedidos",
+  "brands.store.3": "Informes de inventario y ventas",
+  "brands.deliver.h": "Lo entregamos.",
+  "brands.deliver.1": "Recogida local para profesionales de piscinas",
+  "brands.deliver.2": "Entrega a distribuidores, constructores y tiendas",
+  "brands.deliver.3": "Camionetas Sprinter",
+  "brands.sell.h": "Ayudamos a venderlo.",
+  "brands.sell.1": "Eventos y demostraciones",
+  "brands.sell.2": "Visibilidad en tiendas",
+  "brands.sell.3": "Capacitación mensual de productos",
+  "brands.reach.h": "De Tampa Bay al Caribe.",
+  "brands.reach.p": "Nuestro centro está en Clearwater, con alcance a EE. UU., Puerto Rico y el Caribe.",
+  "brands.list.h": "¿Con qué marcas trabajan?",
+  "brands.list.p": "Nuestra lista de marcas todavía no está en el sitio. Pregúntenos y se lo diremos.",
 
-  // ----- Nine services -----
-  "svc.eyebrow": "Qué hacemos",
-  "svc.title": "Nueve formas de impulsar su crecimiento.",
-  "svc.1.h": "Almacenamiento del inventario de su marca",
-  "svc.1.p": "Su mercancía sigue siendo suya, segura y organizada en nuestro almacén.",
-  "svc.2.h": "Recogida local para profesionales de piscinas",
-  "svc.2.p": "Los profesionales de piscinas recogen en nuestro mostrador de Clearwater.",
-  "svc.3.h": "Entrega a distribuidores, constructores y comercios",
-  "svc.3.p": "Nuestra flota de vans Sprinter lleva el producto donde se necesita.",
-  "svc.4.h": "Apoyo en el cumplimiento de pedidos",
-  "svc.4.p": "Pedidos preparados, empacados y enviados por nosotros.",
-  "svc.5.h": "Eventos de mesa y demostraciones",
-  "svc.5.p": "Mostramos sus productos a las personas que los compran.",
-  "svc.6.h": "Visibilidad en tienda",
-  "svc.6.p": "Su marca en el mostrador y frente a los clientes.",
-  "svc.7.h": "Informes de inventario y ventas",
-  "svc.7.p": "Informes sencillos para saber qué se está vendiendo.",
-  "svc.8.h": "Capacitación mensual de productos",
-  "svc.8.p": "Los profesionales aprenden sobre sus productos en sesiones prácticas.",
-  "svc.9.h": "Flota de vans Sprinter",
-  "svc.9.p": "Nuestros propios vehículos para entregas locales confiables.",
+  // ----- For Buyers (for-buyers.html) -----
+  "buyers.title": "Para compradores | Vanguard Logistics Solutions",
+  "buyers.desc": "Productos para piscinas, spas y exteriores en Clearwater, Florida. Pregunte por WhatsApp, llame o compre en persona en nuestro mostrador.",
+  "buyers.eyebrow": "Para compradores",
+  "buyers.h1": "¿Qué está buscando?",
+  "buyers.lead": "Toque una caja para preguntar por WhatsApp. Su mensaje ya estará empezado.",
+  "buyers.pool": "Piscina y spa",
+  "buyers.outdoor": "Exteriores",
+  "buyers.chemicals": "Químicos",
+  "buyers.equipment": "Equipos",
+  "buyers.parts": "Repuestos",
+  "buyers.kitchens": "Cocinas",
+  "buyers.lighting": "Iluminación",
+  "buyers.furniture": "Muebles",
+  "buyers.ask": "Preguntar",
+  "buyers.else": "¿Busca otra cosa?",
+  "buyers.online.h": "Compre en línea.",
+  "buyers.counter.h": "Recójalo en persona.",
+  "buyers.counter.all": "Nuestros productos se venden solo en nuestro mostrador de Clearwater. Pregunte primero para confirmar que lo tenemos.",
+  "buyers.counter.most": "La mayoría de los productos se venden solo en nuestro mostrador de Clearwater. Pregunte primero para confirmar que lo tenemos.",
+  "buyers.counter.tbc": "[Quién puede comprar en el mostrador: por confirmar]",
+  "buyers.biz.h": "¿Compra para un negocio?",
+  "buyers.biz.p": "Profesionales de piscinas, tiendas y constructores: pídannos una cotización.",
+  "buyers.isl.h": "¿Está en Puerto Rico o el Caribe?",
+  "buyers.isl.p": "Pregúntenos qué le podemos enviar.",
 
-  // ----- Manufacturers + markets -----
-  "mfr.eyebrow": "Fabricantes",
-  "mfr.title": "¿Quiere que representemos su marca?",
-  "mfr.p": "Comience con un piloto en Tampa Bay: elija unos pocos SKU, reciba informes sencillos y pruebe la demanda antes de crecer.",
-  "mfr.tag1": "Desarrollo de territorio",
-  "mfr.tag2": "Representación",
-  "mfr.tag3": "Lanzamiento de productos",
-  "mfr.tag4": "Desarrollo de distribuidores y revendedores",
-  "mfr.cta": "Comience un piloto",
-  "mkt.hidden": "Mercados que atendemos",
-  "mkt.1.h": "Piscinas y spas",
-  "mkt.1.p": "Químicos · equipos · repuestos",
-  "mkt.2.h": "Vida al aire libre",
-  "mkt.2.p": "Cocinas · iluminación · muebles",
+  // ----- About (about.html) -----
+  "about.title": "Nosotros | Vanguard Logistics Solutions",
+  "about.desc": "Vanguard es un centro local en Clearwater, Florida, para marcas y compradores de productos para piscinas, spas y exteriores.",
+  "about.h1": "Un centro local para marcas y compradores.",
+  "about.lead": "Almacenamos, entregamos y ayudamos a vender productos para piscinas, spas y exteriores desde Clearwater, en Tampa Bay.",
+  "about.why.h": "Por qué estamos aquí.",
+  "about.1q": "¿Qué ganan las marcas?",
+  "about.1h": "Un lugar desde donde vender.",
+  "about.1p": "Llegan a nuevos clientes sin el costo, el alquiler ni el riesgo de un local propio.",
+  "about.2q": "¿Qué ganan los compradores?",
+  "about.2h": "Productos cerca de casa.",
+  "about.2p": "Pueden preguntarle a una persona y recoger lo que necesitan en nuestro mostrador.",
+  "about.3q": "¿Puedo confiar en ustedes?",
+  "about.3h": "Venga a vernos.",
+  "about.3p": "Somos un lugar real, con dirección y un teléfono que contestamos en nuestro horario:",
+  "about.4q": "¿Con quién voy a hablar?",
+  "about.4h": "Salúdenos y nos conocerá.",
+  "about.4p": "Los nombres y las fotos de nuestro equipo todavía no están en el sitio.",
+  "about.4btn": "Salúdenos por WhatsApp",
 
-  // ----- Territory -----
-  "ter.eyebrow": "Territorio",
-  "ter.title": "Un centro en Tampa Bay. Un alcance mucho mayor.",
-  "ter.p": "Recogida local y entrega en van por la Costa del Golfo, con distribución al resto de EE. UU., Puerto Rico y el Caribe.",
-  "ter.aria": "Gráfico de cobertura: el centro de Tampa Bay en el medio, luego la Costa del Golfo, y luego EE. UU., Puerto Rico y el Caribe",
-  "ter.r3": "EE. UU. · Puerto Rico · Caribe",
-  "ter.r2": "Costa del Golfo",
-  "ter.r1": "Centro de Tampa Bay",
-
-  // ----- Brands -----
-  "brands.eyebrow": "Marcas",
-  "brands.title": "Marcas con las que trabajamos.",
-  "brands.logo": "Su logo",
-  "brands.note": "Demostración: los logos de las marcas se agregarán una vez que cada marca los apruebe.",
-
-  // ----- Products (placeholder section) -----
-  "prod.eyebrow": "Productos",
-  "prod.title": "Nuestra línea de productos.",
-  "prod.photo": "Foto del producto",
-  "prod.name": "Nombre del producto",
-  "prod.brand": "Marca",
-  "prod.price": "$00.00",
-  "prod.soon": "Próximamente",
-  "prod.note": "Demostración: los productos, fotos y precios reales se agregarán cuando cada marca los apruebe.",
-
-  // ----- Shop (placeholder section) -----
-  "shop.eyebrow": "Tienda",
-  "shop.title": "Ordene a su manera.",
-  "shop.buy.h": "Compre en línea",
-  "shop.buy.p": "Agregue productos a su carrito y pague de forma segura en Amazon. Próximamente.",
-  "shop.buy.cta": "Carrito próximamente",
-  "shop.biz.h": "Pedidos para empresas y distribuidores",
-  "shop.biz.p": "¿Compra para una empresa de piscinas, una tienda o un distribuidor? Pídanos precios al por mayor.",
-  "shop.biz.cta": "Solicitar cotización",
-  "shop.note": "Demostración: el carrito se conectará a nuestra cuenta de vendedor de Amazon cuando esté lista.",
-
-  // ----- About -----
-  "about.eyebrow": "Nosotros",
-  "about.title": "Un equipo local, plenamente asegurado, en el campo cada semana.",
-  "about.p": "Vanguard existe para dar a las marcas sólidas una presencia real en Tampa Bay, con capacitación mensual de productos, días de demostración e informes que usted puede aprovechar.",
-  "about.alt1": "Estantes con productos para piscinas en el centro de Vanguard",
-  "about.alt2": "Montacargas y tarimas de producto en el piso del almacén de Vanguard",
-  "team.name": "[Nombre]",
-  "team.r1": "Fundador · [cargo]",
-  "team.r2": "Miembro del equipo · [cargo]",
-  "about.note": "Demostración: se agregarán los nombres y las biografías del equipo.",
-
-  // ----- Contact -----
-  "contact.t1": "Hagamos crecer su",
-  "contact.t2": "mercado.",
-  "contact.p": "Reserve un piloto en nuestro centro de Tampa Bay. Elija sus SKU, reciba informes sencillos y pruebe la demanda antes de crecer.",
-  "contact.label": "Su correo de trabajo",
-  "contact.ph": "Su correo de trabajo",
-  "contact.btn": "Obtener un plan de territorio",
-  "contact.call": "Llame",
-  "contact.visit": "Visítenos",
+  // ----- Contact (contact.html) -----
+  "contact.title": "Contacto | Vanguard Logistics Solutions",
+  "contact.desc": "Escriba a Vanguard por WhatsApp, llame o visite nuestro mostrador en Clearwater, Florida.",
+  "contact.h1": "Salúdenos.",
+  "contact.lead": "Toque el mensaje que necesite. Se abre en WhatsApp, listo para enviar. Puede cambiar las palabras antes.",
+  "contact.talk": "¿Prefiere hablar?",
   "contact.hours": "Horario",
-  "contact.email": "Correo"
+  "contact.after": "¿Fuera de horario? Envíe un mensaje de WhatsApp.",
+  "contact.counter": "Mostrador",
+
+  // ----- Page not found (404.html) -----
+  "nf.title": "Página no encontrada | Vanguard Logistics Solutions",
+  "nf.desc": "No encontramos esta página.",
+  "nf.eyebrow": "Página no encontrada",
+  "nf.h1": "Esta no está en el estante.",
+  "nf.p": "El enlace puede ser antiguo o la dirección puede tener un error. Le ayudamos a volver.",
+  "nf.btn": "Ir al inicio",
+  "nf.brands": "Para marcas",
+  "nf.buyers": "Para compradores"
 };
 
-// Short messages used by the script itself
-const UI = {
+// =====================================================
+// PART 2: words used on every page
+// =====================================================
+const SHARED = {
   en: {
-    call: "Call",
-    menuOpen: "Open menu",
-    menuClose: "Close menu",
-    switchTo: "Cambiar a español",   // label for the button while the site is in English
+    ribbon: "Draft for review. Words and photos may change.",
+    skip: "Skip to main content",
+    home: "home",
+    nav: "Main menu",
+    menuOpen: "Menu",
+    menuClose: "Close",
     langBtn: "ES",
-    formMsg: "Mockup only: this form will be connected before launch."
+    langLabel: "Ver en español",
+    call: "Call",
+    orCall: "Call us at",
+    contactTitle: "Say hello.",
+    contactText: "After hours? Send a WhatsApp message and tell us what you need.",
+    waNote: "[WhatsApp number to be confirmed]",
+    hours: "Hours",
+    counter: "Counter",
+    directions: "Get directions",
+    draftWa: "This is a draft, so WhatsApp isn't connected yet. This button will send:",
+    close: "Close",
+    buyAmazon: "Buy on Amazon",
+    onlineOne: "Only this product is sold online. You pay on Amazon. Find everything else at our counter.",
+    onlineMany: "Only these products are sold online. You pay on Amazon. Find everything else at our counter."
   },
   es: {
-    call: "Llamar",
-    menuOpen: "Abrir menú",
-    menuClose: "Cerrar menú",
-    switchTo: "Switch to English",   // label for the button while the site is in Spanish
+    ribbon: "Borrador. El texto y las fotos pueden cambiar.",
+    skip: "Ir al contenido principal",
+    home: "inicio",
+    nav: "Menú principal",
+    menuOpen: "Menú",
+    menuClose: "Cerrar",
     langBtn: "EN",
-    formMsg: "Solo demostración: este formulario se conectará antes del lanzamiento."
+    langLabel: "View in English",
+    call: "Llamar",
+    orCall: "Llámenos al",
+    contactTitle: "Salúdenos.",
+    contactText: "¿Fuera de horario? Envíe un mensaje de WhatsApp y díganos qué necesita.",
+    waNote: "[Número de WhatsApp por confirmar]",
+    hours: "Horario",
+    counter: "Mostrador",
+    directions: "Cómo llegar",
+    draftWa: "Este es un borrador y WhatsApp todavía no está conectado. Este botón enviará:",
+    close: "Cerrar",
+    buyAmazon: "Comprar en Amazon",
+    onlineOne: "Solo este producto se vende en línea. Se paga en Amazon. Todo lo demás está en nuestro mostrador.",
+    onlineMany: "Solo estos productos se venden en línea. Se paga en Amazon. Todo lo demás está en nuestro mostrador."
   }
 };
